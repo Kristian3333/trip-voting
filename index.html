@@ -7,7 +7,7 @@
     <title>Trip Vote</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
+  <body class="cookie-open">
     <main class="shell">
       <header class="site-header">
         <div class="logo" aria-hidden="true">✈</div>
@@ -95,6 +95,34 @@
         <button class="secondary-button" type="button" onclick="window.location.reload()">Try again</button>
       </section>
     </main>
+
+    <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+      <div class="cookie-inner">
+        <div class="cookie-top">
+          <div class="cookie-icon" aria-hidden="true">🍪</div>
+          <div>
+            <p class="kicker">Very important legal business</p>
+            <h2>This website uses cookies.</h2>
+            <p class="muted cookie-lead">
+              It does not. There is not a single cookie here. We just felt left out, so we built you a banner with no way out of it.
+            </p>
+          </div>
+        </div>
+        <div class="cookie-actions">
+          <button id="accept-cookies" class="primary-button" type="button">Accept all cookies</button>
+          <button id="accept-biscuits" class="secondary-button" type="button">Accept all biscuits</button>
+        </div>
+        <p class="cookie-legal">
+          We collect your name and your feelings about three islands, solely so that nobody can claim in
+          August that they “always said Sicily”. Your data will not be shared with third parties, chiefly
+          because no third party has ever asked. It will be deleted once the destination is chosen, once
+          the group chat moves on, or once Kristian forgets he pays for this — whichever arrives first.
+          Contact Kristian if you would like your vote removed. He will read it, nod thoughtfully, and
+          change nothing.
+        </p>
+      </div>
+    </aside>
+
     <script src="/app.js" defer></script>
   </body>
 </html>

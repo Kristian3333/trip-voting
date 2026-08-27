@@ -188,12 +188,12 @@ byId("back-to-people").addEventListener("click", () => {
 byId("submit-ballot").addEventListener("click", submitBallot);
 
 // Purely decorative: nothing is stored, so the banner returns on every reload.
-function dismissCookieBanner() {
-  byId("cookie-banner").classList.add("hidden");
-  document.body.classList.remove("cookie-open");
+function dismissNotice() {
+  byId("biscuit-notice").classList.add("hidden");
+  document.body.classList.remove("biscuit-open");
 }
-byId("accept-cookies").addEventListener("click", dismissCookieBanner);
-byId("accept-biscuits").addEventListener("click", dismissCookieBanner);
+byId("accept-tin").addEventListener("click", dismissNotice);
+byId("accept-jar").addEventListener("click", dismissNotice);
 
 loadStatus();
 startPolling();

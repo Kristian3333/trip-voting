@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A private STAR vote for choosing our next group trip." />
+    <title>Trip Vote</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="site-header">
+        <div class="logo" aria-hidden="true">✈</div>
+        <div>
+          <p class="kicker">STAR voting</p>
+          <h1>Where to next?</h1>
+        </div>
+      </header>
+
+      <section id="loading-view" class="panel centered">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading the vote…</p>
+      </section>
+
+      <section id="identity-view" class="panel split hidden">
+        <div class="intro">
+          <div class="color-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="kicker">Six friends · three possibilities · one trip</p>
+          <h2>Let enthusiasm count, not just first choices.</h2>
+          <p class="intro-copy">
+            Score every destination from 0 to 5. When all six ballots are in, the two highest totals enter an automatic runoff.
+          </p>
+          <div class="scale-note">
+            <strong>The shared scale</strong>
+            <div><span><b>0</b>No chance</span><span><b>3</b>Happy enough</span><span><b>5</b>Would love it</span></div>
+          </div>
+        </div>
+        <div class="identity-panel">
+          <p class="kicker">First things first</p>
+          <h2>Who are you?</h2>
+          <p class="muted">Select your name. Names marked as submitted have already voted.</p>
+          <div id="people-grid" class="people-grid" aria-label="Choose your name"></div>
+          <p id="waiting-count" class="waiting-count"></p>
+        </div>
+      </section>
+
+      <section id="ballot-view" class="panel ballot hidden">
+        <div class="ballot-header">
+          <div>
+            <p class="kicker">Your ballot</p>
+            <h2><span id="voter-name"></span>, how do you feel?</h2>
+          </div>
+          <button id="change-person" class="text-button" type="button">Change person</button>
+        </div>
+        <div id="score-cards" class="score-grid"></div>
+        <div class="ballot-footer">
+          <p>🔒 Scores stay hidden until everyone has voted.</p>
+          <button id="submit-ballot" class="primary-button" type="button">Lock in ballot <span>✓</span></button>
+        </div>
+        <p id="ballot-error" class="error hidden" role="alert"></p>
+      </section>
+
+      <section id="thanks-view" class="panel centered hidden">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <p class="kicker">Ballot safely recorded</p>
+        <h2>Thanks, <span id="thanks-name"></span>.</h2>
+        <p id="thanks-status" class="muted"></p>
+        <button id="back-to-people" class="secondary-button" type="button">Back to voter list</button>
+      </section>
+
+      <section id="results-view" class="results hidden">
+        <div class="winner-card">
+          <div>
+            <div class="trophy" aria-hidden="true">★</div>
+            <p class="kicker light">Your trip winner</p>
+            <h2 id="winner-name"></h2>
+            <p id="winner-reason"></p>
+          </div>
+          <div class="runoff-box"><span>Runoff</span><strong id="runoff-score"></strong></div>
+        </div>
+        <div class="panel result-panel">
+          <div class="result-title">
+            <div><p class="kicker">Scoring round</p><h2>How every destination did</h2></div>
+            <p>Maximum possible: 30 points</p>
+          </div>
+          <div id="result-rows"></div>
+          <div id="method-note" class="method-note"></div>
+        </div>
+      </section>
+
+      <section id="error-view" class="panel centered hidden">
+        <div class="error-icon" aria-hidden="true">!</div>
+        <h2>Couldn’t connect to the vote</h2>
+        <p id="connection-error" class="muted"></p>
+        <button class="secondary-button" type="button" onclick="window.location.reload()">Try again</button>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
